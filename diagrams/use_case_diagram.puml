@@ -1,22 +1,36 @@
 @startuml
+left to right direction
 skinparam linetype ortho
+skinparam dpi 120
+skinparam page margin 10
+skinparam nodesep 20
+skinparam ranksep 25
+skinparam packagePadding 20
 skinparam usecase {
   BorderColor Black
   BackgroundColor White
+  Padding 8
 }
-actor Admin
 actor Employee
+actor Admin
 
-usecase "Login/logout" as UC_Login
-usecase "View profile" as UC_Profile
-usecase "Manage employees" as UC_ManageEmployees
-usecase "Manage departments" as UC_ManageDepartments
-usecase "Mark attendance" as UC_MarkAttendance
-usecase "Apply for leave" as UC_ApplyLeave
-usecase "Approve/reject leave" as UC_ApproveRejectLeave
-usecase "Generate payroll" as UC_GeneratePayroll
-usecase "View payslip" as UC_ViewPayslip
-usecase "Review performance" as UC_ReviewPerformance
+rectangle "Attendance & HR System" {
+  usecase UC_Login as "Login/logout"
+  usecase UC_Profile as "View profile"
+  usecase UC_ApplyLeave as "Apply for leave"
+  usecase UC_ViewPayslip as "View payslip"
+  usecase UC_ManageEmployees as "Manage employees"
+  usecase UC_ManageDepartments as "Manage departments"
+  usecase UC_MarkAttendance as "Mark attendance"
+  usecase UC_ApproveRejectLeave as "Approve/reject leave"
+  usecase UC_GeneratePayroll as "Generate payroll"
+  usecase UC_ReviewPerformance as "Review performance"
+}
+
+Employee --> UC_Login
+Employee --> UC_Profile
+Employee --> UC_ApplyLeave
+Employee --> UC_ViewPayslip
 
 Admin --> UC_Login
 Admin --> UC_ManageEmployees
@@ -25,9 +39,4 @@ Admin --> UC_MarkAttendance
 Admin --> UC_ApproveRejectLeave
 Admin --> UC_GeneratePayroll
 Admin --> UC_ReviewPerformance
-
-Employee --> UC_Login
-Employee --> UC_Profile
-Employee --> UC_ApplyLeave
-Employee --> UC_ViewPayslip
 @enduml

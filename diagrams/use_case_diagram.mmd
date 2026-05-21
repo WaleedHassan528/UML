@@ -1,11 +1,12 @@
-%%{init: {'theme':'neutral', 'flowchart': {'curve': 'linear'}}}%%
+%%{init: {'theme':'neutral', 'flowchart': {'curve': 'linear', 'nodeSpacing': 40, 'rankSpacing': 40, 'diagramPadding': 20}}}%%
 flowchart LR
-    subgraph Actors
-        Admin["Admin"]
-        Employee["Employee"]
-    end
+    Employee["Employee"]
 
-    subgraph AdminUseCases[Admin Use Cases]
+    subgraph System[Attendance & HR System]
+        LU(("Login/logout"))
+        VP(("View profile"))
+        AL(("Apply for leave"))
+        VPAY(("View payslip"))
         ME(("Manage employees"))
         MD(("Manage departments"))
         MA(("Mark attendance"))
@@ -14,12 +15,12 @@ flowchart LR
         RP(("Review performance"))
     end
 
-    subgraph EmployeeUseCases[Employee Use Cases]
-        LU(("Login/logout"))
-        VP(("View profile"))
-        AL(("Apply for leave"))
-        VPAY(("View payslip"))
-    end
+    Admin["Admin"]
+
+    Employee --> LU
+    Employee --> VP
+    Employee --> AL
+    Employee --> VPAY
 
     Admin --> LU
     Admin --> ME
@@ -28,8 +29,3 @@ flowchart LR
     Admin --> AR
     Admin --> GP
     Admin --> RP
-
-    Employee --> LU
-    Employee --> VP
-    Employee --> AL
-    Employee --> VPAY
