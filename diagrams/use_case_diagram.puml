@@ -1,0 +1,33 @@
+@startuml
+skinparam linetype ortho
+skinparam usecase {
+  BorderColor Black
+  BackgroundColor White
+}
+actor Admin
+actor Employee
+
+usecase "Login/logout" as UC_Login
+usecase "View profile" as UC_Profile
+usecase "Manage employees" as UC_ManageEmployees
+usecase "Manage departments" as UC_ManageDepartments
+usecase "Mark attendance" as UC_MarkAttendance
+usecase "Apply for leave" as UC_ApplyLeave
+usecase "Approve/reject leave" as UC_ApproveRejectLeave
+usecase "Generate payroll" as UC_GeneratePayroll
+usecase "View payslip" as UC_ViewPayslip
+usecase "Review performance" as UC_ReviewPerformance
+
+Admin --> UC_Login
+Admin --> UC_ManageEmployees
+Admin --> UC_ManageDepartments
+Admin --> UC_MarkAttendance
+Admin --> UC_ApproveRejectLeave
+Admin --> UC_GeneratePayroll
+Admin --> UC_ReviewPerformance
+
+Employee --> UC_Login
+Employee --> UC_Profile
+Employee --> UC_ApplyLeave
+Employee --> UC_ViewPayslip
+@enduml

@@ -1,0 +1,92 @@
+@startuml
+skinparam linetype ortho
+skinparam shadowing false
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor Black
+}
+
+entity "departments" as DEPARTMENTS {
+  +id : int
+  name : string
+  description : text
+  created_at : datetime
+}
+entity "employees" as EMPLOYEES {
+  +id : int
+  emp_code : string
+  first_name : string
+  last_name : string
+  email : string
+  phone : string
+  hire_date : date
+  salary : float
+  position : string
+  status : string
+  department_id : int
+  created_at : datetime
+  updated_at : datetime
+}
+entity "users" as USERS {
+  +id : int
+  username : string
+  password_hash : string
+  role : string
+  employee_id : int
+  is_active : bool
+  last_login : datetime
+}
+entity "attendance" as ATTENDANCE {
+  +id : int
+  employee_id : int
+  date : date
+  check_in : string
+  check_out : string
+  status : string
+  notes : text
+  created_at : datetime
+}
+entity "leaves" as LEAVES {
+  +id : int
+  employee_id : int
+  leave_type : string
+  start_date : date
+  end_date : date
+  reason : text
+  status : string
+  approved_by : int
+  created_at : datetime
+  updated_at : datetime
+}
+entity "payroll" as PAYROLL {
+  +id : int
+  employee_id : int
+  month : int
+  year : int
+  base_salary : float
+  allowances : float
+  deductions : float
+  net_pay : float
+  working_days : int
+  present_days : int
+  generated_on : datetime
+}
+entity "performance" as PERFORMANCE {
+  +id : int
+  employee_id : int
+  reviewer_id : int
+  rating : int
+  comments : text
+  review_date : date
+  created_at : datetime
+}
+
+EMPLOYEES }o--|| DEPARTMENTS : "department_id"
+USERS }o--|| EMPLOYEES : "employee_id"
+ATTENDANCE }o--|| EMPLOYEES : "employee_id"
+LEAVES }o--|| EMPLOYEES : "employee_id"
+PAYROLL }o--|| EMPLOYEES : "employee_id"
+PERFORMANCE }o--|| EMPLOYEES : "employee_id"
+LEAVES }o--|| EMPLOYEES : "approved_by"
+PERFORMANCE }o--|| EMPLOYEES : "reviewer_id"
+@enduml

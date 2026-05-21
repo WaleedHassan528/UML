@@ -1,0 +1,46 @@
+@startuml
+skinparam linetype ortho
+skinparam sequence {
+  ArrowColor Black
+  LifeLineBorderColor Black
+}
+actor Employee
+participant "Web UI" as WebUI
+participant "Flask Route" as Route
+participant "LeaveService"
+participant Database
+actor Admin
+
+Employee -> WebUI : Login
+WebUI -> Route : POST /auth/login
+Route -> LeaveService : AuthService.login(username, password)
+LeaveService -> Database : SELECT user
+Database --> LeaveService : user record
+LeaveService --> Route : login success
+Route --> WebUI : render dashboard
+
+Employee -> WebUI : Open leave application
+WebUI -> Route : GET /leave/apply
+Route --> WebUI : render form
+
+Employee -> WebUI : Submit leave request
+WebUI -> Route : POST /leave/apply
+Route -> LeaveService : LeaveService.apply(data)
+LeaveService -> Database : INSERT leave record
+Database --> LeaveService : saved record
+LeaveService --> Route : pending result
+Route --> WebUI : show pending status
+
+Admin -> WebUI : Open leave list
+WebUI -> Route : GET /leave/
+Route -> Database : SELECT leaves
+Database --> Route : leaves list
+
+Admin -> WebUI : Approve leave
+WebUI -> Route : POST /leave/{id}/approve
+Route -> LeaveService : LeaveService.approve(leave_id, approver_id)
+LeaveService -> Database : UPDATE leave status
+Database --> LeaveService : updated record
+LeaveService --> Route : approval result
+Route --> WebUI : show updated status
+@enduml

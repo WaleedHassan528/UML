@@ -1,0 +1,41 @@
+%%{init: {'theme':'neutral', 'flowchart': {'curve': 'linear'}}}%%
+sequenceDiagram
+    participant Employee
+    participant WebUI
+    participant LeaveRoute as Flask Route
+    participant LeaveService
+    participant Database
+    participant Admin
+
+    Employee->>WebUI: Login
+    WebUI->>LeaveRoute: POST /auth/login
+    LeaveRoute->>LeaveService: AuthService.login()
+    LeaveService->>Database: SELECT user
+    Database-->>LeaveService: user record
+    LeaveService-->>LeaveRoute: login success
+    LeaveRoute-->>WebUI: render dashboard
+
+    Employee->>WebUI: Open leave application
+    WebUI->>LeaveRoute: GET /leave/apply
+    LeaveRoute-->>WebUI: render form
+
+    Employee->>WebUI: Submit leave request
+    WebUI->>LeaveRoute: POST /leave/apply
+    LeaveRoute->>LeaveService: LeaveService.apply()
+    LeaveService->>Database: INSERT leave record
+    Database-->>LeaveService: saved record
+    LeaveService-->>LeaveRoute: pending result
+    LeaveRoute-->>WebUI: show pending status
+
+    Admin->>WebUI: Open leave list
+    WebUI->>LeaveRoute: GET /leave/
+    LeaveRoute->>Database: SELECT leaves
+    Database-->>LeaveRoute: leaves list
+
+    Admin->>WebUI: Approve leave
+    WebUI->>LeaveRoute: POST /leave/{id}/approve
+    LeaveRoute->>LeaveService: LeaveService.approve()
+    LeaveService->>Database: UPDATE leave status
+    Database-->>LeaveService: updated record
+    LeaveService-->>LeaveRoute: approval result
+    LeaveRoute-->>WebUI: show updated status

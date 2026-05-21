@@ -1,0 +1,35 @@
+%%{init: {'theme':'neutral', 'flowchart': {'curve': 'linear'}}}%%
+flowchart LR
+    subgraph Actors
+        Admin["Admin"]
+        Employee["Employee"]
+    end
+
+    subgraph AdminUseCases[Admin Use Cases]
+        ME(("Manage employees"))
+        MD(("Manage departments"))
+        MA(("Mark attendance"))
+        AR(("Approve/reject leave"))
+        GP(("Generate payroll"))
+        RP(("Review performance"))
+    end
+
+    subgraph EmployeeUseCases[Employee Use Cases]
+        LU(("Login/logout"))
+        VP(("View profile"))
+        AL(("Apply for leave"))
+        VPAY(("View payslip"))
+    end
+
+    Admin --> LU
+    Admin --> ME
+    Admin --> MD
+    Admin --> MA
+    Admin --> AR
+    Admin --> GP
+    Admin --> RP
+
+    Employee --> LU
+    Employee --> VP
+    Employee --> AL
+    Employee --> VPAY

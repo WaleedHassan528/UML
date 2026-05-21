@@ -1,0 +1,134 @@
+@startuml
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam classFontSize 12
+skinparam arrowFontSize 11
+
+class Department {
+  +int id
+  +string name
+  +string description
+  +datetime created_at
+}
+class Employee {
+  +int id
+  +string emp_code
+  +string first_name
+  +string last_name
+  +string email
+  +string phone
+  +date hire_date
+  +float salary
+  +string position
+  +string status
+  +int department_id
+  +datetime created_at
+  +datetime updated_at
+  +string full_name()
+}
+class User {
+  +int id
+  +string username
+  +string password_hash
+  +string role
+  +int employee_id
+  +bool is_active
+  +datetime last_login
+  +string get_id()
+  +bool is_admin()
+}
+class Attendance {
+  +int id
+  +int employee_id
+  +date date
+  +string check_in
+  +string check_out
+  +string status
+  +string notes
+}
+class Leave {
+  +int id
+  +int employee_id
+  +string leave_type
+  +date start_date
+  +date end_date
+  +string reason
+  +string status
+  +int approved_by
+  +int duration_days()
+}
+class Payroll {
+  +int id
+  +int employee_id
+  +int month
+  +int year
+  +float base_salary
+  +float allowances
+  +float deductions
+  +float net_pay
+  +int working_days
+  +int present_days
+  +float generate()
+}
+class Performance {
+  +int id
+  +int employee_id
+  +int reviewer_id
+  +int rating
+  +string comments
+  +date review_date
+}
+class AuthService {
+  +login()
+  +logout()
+  +create_user()
+  +change_password()
+}
+class EmployeeService {
+  +get_all()
+  +get_by_id()
+  +create()
+  +update()
+  +delete()
+  +hard_delete()
+}
+class DepartmentService {
+  +get_all()
+  +get_by_id()
+  +create()
+  +update()
+  +delete()
+}
+class AttendanceService {
+  +get_all()
+  +get_for_employee()
+  +mark()
+  +delete()
+  +monthly_summary()
+}
+class LeaveService {
+  +get_all()
+  +get_by_id()
+  +get_for_employee()
+  +apply()
+  +approve()
+  +reject()
+  +delete()
+}
+class PayrollService {
+  +get_all()
+  +get_for_employee()
+  +generate()
+  +delete()
+}
+
+Department "1" *-- "*" Employee
+Employee "1" -- "1" User
+Employee "1" *-- "*" Attendance
+Employee "1" *-- "*" Leave
+Employee "1" *-- "*" Payroll
+Employee "1" *-- "*" Performance
+Leave --> Employee : approved_by
+Performance --> Employee : reviewer
+@enduml

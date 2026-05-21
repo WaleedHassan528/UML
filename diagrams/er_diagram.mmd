@@ -1,0 +1,85 @@
+%%{init: {'theme':'neutral', 'flowchart': {'curve': 'linear'}}}%%
+erDiagram
+    DEPARTMENTS {
+      int id PK
+      string name
+      text description
+      datetime created_at
+    }
+    EMPLOYEES {
+      int id PK
+      string emp_code
+      string first_name
+      string last_name
+      string email
+      string phone
+      date hire_date
+      float salary
+      string position
+      string status
+      int department_id FK
+      datetime created_at
+      datetime updated_at
+    }
+    USERS {
+      int id PK
+      string username
+      string password_hash
+      string role
+      int employee_id FK
+      bool is_active
+      datetime last_login
+    }
+    ATTENDANCE {
+      int id PK
+      int employee_id FK
+      date date
+      string check_in
+      string check_out
+      string status
+      text notes
+      datetime created_at
+    }
+    LEAVES {
+      int id PK
+      int employee_id FK
+      string leave_type
+      date start_date
+      date end_date
+      text reason
+      string status
+      int approved_by FK
+      datetime created_at
+      datetime updated_at
+    }
+    PAYROLL {
+      int id PK
+      int employee_id FK
+      int month
+      int year
+      float base_salary
+      float allowances
+      float deductions
+      float net_pay
+      int working_days
+      int present_days
+      datetime generated_on
+    }
+    PERFORMANCE {
+      int id PK
+      int employee_id FK
+      int reviewer_id FK
+      int rating
+      text comments
+      date review_date
+      datetime created_at
+    }
+
+    EMPLOYEES }o--|| DEPARTMENTS : "department_id"
+    USERS }o--|| EMPLOYEES : "employee_id"
+    ATTENDANCE }o--|| EMPLOYEES : "employee_id"
+    LEAVES }o--|| EMPLOYEES : "employee_id"
+    PAYROLL }o--|| EMPLOYEES : "employee_id"
+    PERFORMANCE }o--|| EMPLOYEES : "employee_id"
+    LEAVES }o--|| EMPLOYEES : "approved_by"
+    PERFORMANCE }o--|| EMPLOYEES : "reviewer_id"

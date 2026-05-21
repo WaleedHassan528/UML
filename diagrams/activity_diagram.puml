@@ -1,0 +1,30 @@
+@startuml
+skinparam linetype ortho
+skinparam activity {
+  ArrowColor Black
+  BackgroundColor White
+  BorderColor Black
+}
+start
+:Login;
+if (Login successful?) then (yes)
+  :Open leave application form;
+  :Submit leave request;
+  if (Request valid?) then (yes)
+    :Leave status = Pending;
+    :Notify admin of pending leave;
+    if (Admin approves leave?) then (approve)
+      :Leave status = Approved;
+      :Notify employee of approval;
+    else (reject)
+      :Leave status = Rejected;
+      :Notify employee of rejection;
+    endif
+  else (no)
+    :Display validation errors;
+  endif
+else (no)
+  stop
+endif
+stop
+@enduml

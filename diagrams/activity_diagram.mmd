@@ -1,0 +1,18 @@
+%%{init: {'theme':'neutral', 'flowchart': {'curve': 'linear'}}}%%
+flowchart TD
+    Start([Start]) --> Login{Login successful?}
+    Login -- Yes --> OpenForm[Open leave application form]
+    Login -- No --> End([End])
+    OpenForm --> Submit[Submit leave request]
+    Submit --> Validate{Is request valid?}
+    Validate -- No --> ValidationError[Display validation errors]
+    ValidationError --> End
+    Validate -- Yes --> Pending[Leave status = Pending]
+    Pending --> NotifyAdmin[Notify admin of pending leave]
+    NotifyAdmin --> AdminDecision{Admin approves leave?}
+    AdminDecision -- Approve --> Approved[Leave status = Approved]
+    AdminDecision -- Reject --> Rejected[Leave status = Rejected]
+    Approved --> NotifyEmployeeA[Notify employee of approval]
+    Rejected --> NotifyEmployeeR[Notify employee of rejection]
+    NotifyEmployeeA --> End
+    NotifyEmployeeR --> End
